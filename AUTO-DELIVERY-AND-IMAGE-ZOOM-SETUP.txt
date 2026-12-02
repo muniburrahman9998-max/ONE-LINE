@@ -1,0 +1,27 @@
+ONE-LINE STORE - IMAGE ZOOM + AUTOMATIC DELIVERY QUOTE
+
+WHAT CHANGED
+1. Clicking a product card image opens a full-screen image viewer.
+2. The viewer includes Zoom In, Zoom Out and Reset controls. Product detail gallery images are also clickable to zoom.
+3. In checkout, delivery is automatically calculated after the buyer enters a home address (at least 5 characters) and city. The buyer no longer needs to press the delivery-check button.
+4. Delivery amount and estimated distance appear in checkout and are included in the server-calculated order total.
+5. The existing product records and uploaded image files are not intentionally modified or deleted.
+
+DELIVERY SETTINGS
+The backend uses the settings in backend/.env:
+- STORE_LAT and STORE_LNG: set these to the actual store/dispatch location coordinates. The example values in .env.example point to central Lahore and are only examples.
+- MAX_DELIVERY_KM=50: addresses farther than 50 km are declined.
+- DELIVERY_BASE_FEE=80: default base fee in PKR.
+- DELIVERY_RATE_PER_KM=25: default additional fee per km.
+Fee formula: round(base fee + distance in km * per-km rate).
+
+IMPORTANT ACCURACY NOTE
+The current delivery helper geocodes the buyer's typed address using OpenStreetMap Nominatim and calculates straight-line distance from the store coordinates. This is an estimate, not road-route distance. Address geocoding can fail for incomplete or unfamiliar addresses. For production/high-volume use, configure a commercial geocoding/routing provider and use its terms/rate limits.
+
+HOW TO APPLY
+1. Extract this ZIP.
+2. Replace your existing project folder with the contents of this updated project, or copy the updated frontend/src/App.jsx, frontend/src/style.css and matching duplicate frontend/frontend/src files into the same paths in your project. Keep your existing backend/.env and database.
+3. Open backend/.env and set STORE_LAT and STORE_LNG to your real store location. Do not overwrite your real .env with .env.example.
+4. Start the backend and frontend as usual.
+
+The ZIP preserves the project files and uploaded files from the archive you supplied. It does not migrate or erase your MongoDB database.
